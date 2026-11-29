@@ -66,7 +66,7 @@ def main():
             if PHOTOS[folder]:
                 matches(str(PHOTOS[folder][0]), folder)  # Prepare model/cache before opening camera.
 
-        camera = cv2.VideoCapture(0)  # Change 0 to 1 if needed.
+        camera = cv2.VideoCapture(0)
         if not camera.isOpened():
             raise RuntimeError("Could not open the webcam")
 
