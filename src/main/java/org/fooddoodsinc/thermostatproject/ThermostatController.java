@@ -19,6 +19,13 @@ public class ThermostatController {
     @FXML
     private Label targetTempLabel;
 
+    // Recognition starts locked; this is independent of the thermostat's power.
+    private boolean accessLocked = true;
+
+    public void setAccessLocked(boolean locked) {
+        accessLocked = locked;
+    }
+
     private Boolean powerOn = false;
     protected Integer currentTemp = 75;
     protected Integer targetTemp = 75;
@@ -38,6 +45,7 @@ public class ThermostatController {
 
     @FXML
     protected void onPowerButtonClick() {
+        if (accessLocked) return;
         if (!powerOn) {
             currentTemp = 75;
             currentTempDisplay.setText(String.valueOf(currentTemp));
@@ -77,6 +85,7 @@ public class ThermostatController {
 
     @FXML
     protected void onTempUpButtonClick() {
+        if (accessLocked) return;
         if(powerOn && targetTemp < 99) {
             targetTempDisplay.setText(String.valueOf(++targetTemp));
             invokeCounterTask();
@@ -85,6 +94,7 @@ public class ThermostatController {
 
     @FXML
     protected void onTempDownButtonClick() {
+        if (accessLocked) return;
         if(powerOn && targetTemp > 45) {
             targetTempDisplay.setText(String.valueOf(--targetTemp));
             invokeCounterTask();
@@ -111,6 +121,7 @@ public class ThermostatController {
 
     @FXML
     protected void onModeButtonClick() {
+        if (accessLocked) return;
         if(powerOn) {
             switch (systemMode) {
                 case COOL:
@@ -127,6 +138,7 @@ public class ThermostatController {
 
     @FXML
     protected void onFanButtonClick() {
+        if (accessLocked) return;
         if(powerOn) {
         switch(fanMode) {
             case AUTO:
