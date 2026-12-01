@@ -49,3 +49,11 @@ while DeepFace downloads and loads its model. Controls stay locked until
 recognition is ready, and the window title shows the access status.
 
 Close the thermostat window to stop the application and webcam.
+
+## AI Disclosure
+
+AI was used to assist in various parts of this project,
+mostly as a tool to learn how to connect the python code and java code.
+It was also used to learn how to code necessary sections such as the 
+facial_recognition.py file because it was roughly unfamiliar territory.
+Finally, it was used to add comments to sections of code for clarity.
