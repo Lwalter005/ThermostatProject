@@ -20,15 +20,17 @@ public class ThermostatApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        // Load the UI xml file
         FXMLLoader loader = new FXMLLoader(
                 ThermostatApplication.class.getResource("thermostat-view.fxml"));
         Parent view = loader.load();
+        // Load the controller class
         ThermostatController controller = loader.getController();
 
         stage.setScene(new Scene(view));
         applyStatus("STARTING", stage, view, controller);
         stage.show();
-
+// Creates the thread the python will run on
         Thread recognitionThread = new Thread(() -> {
             try {
                 Path root = Path.of(System.getProperty("user.dir")).toAbsolutePath();
@@ -44,7 +46,7 @@ public class ThermostatApplication extends Application {
                     process.destroyForcibly();
                     return;
                 }
-
+// Creates the statuses for locking the thermostat
                 Set<String> statuses = Set.of("STARTING", "WHITELISTED", "UNKNOWN",
                         "BLACKLISTED", "NO_FACE", "ERROR", "STOPPED");
                 try (BufferedReader output = new BufferedReader(new InputStreamReader(
@@ -71,7 +73,7 @@ public class ThermostatApplication extends Application {
         recognitionThread.setDaemon(true);
         recognitionThread.start();
     }
-
+// Applies the status to the thermostat
     private void applyStatus(String status, Stage stage, Parent view, ThermostatController controller) {
         if (closing) return;
         boolean locked = !status.equals("WHITELISTED") && !status.equals("UNKNOWN");
@@ -80,7 +82,7 @@ public class ThermostatApplication extends Application {
         stage.setTitle("Thermostat - " + (locked ? "Locked: " : "Unlocked: ")
                 + status.replace('_', ' '));
     }
-
+// kills the  recognition process
     @Override
     public void stop() {
         closing = true;

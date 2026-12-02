@@ -33,19 +33,25 @@ public class ThermostatController {
     private FanMode fanMode = FanMode.AUTO;
     private CounterTask counterTask;
 
+    // Stores system modes
     private enum SystemMode {
         COOL,
         HEAT
     }
+
+    // Stores fan modes
     private enum FanMode {
         AUTO,
         OFF,
         ON
     }
 
+    // Handles power button
     @FXML
     protected void onPowerButtonClick() {
+        // If access is locked, do nothing
         if (accessLocked) return;
+        // If power is currently off, turn it on and set all display values
         if (!powerOn) {
             currentTemp = 75;
             currentTempDisplay.setText(String.valueOf(currentTemp));
@@ -72,6 +78,7 @@ public class ThermostatController {
                     break;
             }
             powerOn = true;
+        // If power is on, set all display text to empty strings
         } else {
             currentTempDisplay.setText("");
             currentTempLabel.setText("");
@@ -101,11 +108,14 @@ public class ThermostatController {
         }
     }
 
+    // Updates read temperature value slowly to simulate change over time
     private void invokeCounterTask() {
+        // If a task is already running, cancel it
         if (counterTask != null && counterTask.isRunning()) {
             counterTask.cancel();
         }
 
+        // Create a new task
         counterTask = new CounterTask(targetTemp, currentTemp);
         counterTask.valueProperty().addListener(new ChangeListener<Integer>() {
             @Override
@@ -114,6 +124,7 @@ public class ThermostatController {
             }
         });
 
+        // Create and start the new thread
         Thread thread = new Thread(counterTask);
         thread.setDaemon(true);
         thread.start();

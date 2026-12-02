@@ -18,6 +18,7 @@ public class CounterTask extends Task<Integer> {
         while (!Objects.equals(current, target)) {
             if (isCancelled()) {
                 break;
+            // Check if target temp has been reached, increment/decrement and wait if not
             } else if (current < target) {
                 Thread.sleep(1000);
                 current += 1;
@@ -25,6 +26,7 @@ public class CounterTask extends Task<Integer> {
                 Thread.sleep(1000);
                 current -= 1;
             }
+            // Send updated value to the UI thread
             updateValue(current);
         }
         return current;
